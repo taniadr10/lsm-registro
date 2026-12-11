@@ -54,7 +54,7 @@ let role=null, user=null, isPublic=false, members=[], activities=[], currentPage
 const today=()=>new Date().toLocaleDateString('en-CA');
 const monday=(d=new Date())=>{let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toLocaleDateString('en-CA')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const client=()=>supabaseClient;
+const client=()=>window.supabaseClient;
 function msg(t,err=false){$('loginMsg').textContent=t;$('loginMsg').className='notice '+(err?'error':'success')}
 async function login(){try{const {data,error}=await client().auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)throw error;user=data.user;await identify()}catch(e){msg(e.message,true)}}
 async function identify(){const {data,error}=await client().rpc('get_my_role');if(error)throw error;const r=Array.isArray(data)?data[0]:data;if(!r||!r.active||!['owner','jefe','subjefe','mano_derecha'].includes(r.role)){await client().auth.signOut();throw Error('Tu cuenta no tiene un rango autorizado o está inactiva.')}role=r.role;isPublic=false;showApp();$('welcome').textContent='Sesión: '+role;await loadBase();await render('home')}
