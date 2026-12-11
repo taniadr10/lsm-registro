@@ -2,208 +2,149 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b18">
-  <title>LA SANGRE MORADA | Centro de Control</title>
-  <style>
-    :root {
-      --bg: #100b18;
-      --panel: #1b1425;
-      --purple: #9b59d0;
-      --light: #c99af0;
-      --text: #f5effa;
-      --muted: #a99bb5;
-      --border: #382747;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-    }
-    header {
-      padding: 22px;
-      border-bottom: 1px solid var(--border);
-      background: #160f20;
-    }
-    .brand {
-      color: var(--light);
-      font-size: 13px;
-      letter-spacing: 3px;
-      font-weight: bold;
-    }
-    h1 { font-size: 23px; margin: 9px 0 4px; }
-    .subtitle { color: var(--muted); font-size: 13px; }
-    .layout { display: flex; min-height: calc(100vh - 100px); }
-    nav {
-      width: 220px;
-      padding: 18px 12px;
-      border-right: 1px solid var(--border);
-      background: #160f20;
-      flex-shrink: 0;
-    }
-    nav button {
-      width: 100%;
-      padding: 13px;
-      margin-bottom: 6px;
-      text-align: left;
-      color: var(--muted);
-      background: transparent;
-      border: 0;
-      border-radius: 9px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    nav button.active, nav button:hover {
-      background: #352044;
-      color: white;
-    }
-    main { padding: 25px; flex: 1; min-width: 0; }
-    .welcome { margin-bottom: 25px; }
-    .welcome p { color: var(--muted); }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 13px;
-      margin: 20px 0;
-    }
-    .card, .section {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 18px;
-    }
-    .card small { color: var(--muted); }
-    .number { font-size: 27px; font-weight: bold; margin-top: 12px; }
-    .section { margin-top: 17px; }
-    .section h3 { margin-top: 0; }
-    .section p { color: var(--muted); line-height: 1.6; }
-    .purple { color: var(--light); }
-    .notice {
-      padding: 13px;
-      border-left: 3px solid var(--purple);
-      background: #241831;
-      border-radius: 7px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .hidden { display: none; }
-    @media(max-width:700px) {
-      .layout { display: block; }
-      nav {
-        width: 100%;
-        display: flex;
-        overflow-x: auto;
-        gap: 5px;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-        padding: 10px;
-      }
-      nav button {
-        width: auto;
-        min-width: max-content;
-        margin: 0;
-        padding: 11px 13px;
-      }
-      main { padding: 18px 14px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA SANGRE MORADA | Acceso</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b17;color:#f8f2ff;font-family:Arial,sans-serif}
+main{max-width:850px;margin:50px auto;padding:20px}
+header{text-align:center;margin-bottom:35px}
+header h1{letter-spacing:3px;color:#c18bea}
+header p,.muted{color:#aa9bb5}
+.panel{background:#1c1425;border:1px solid #49305d;border-radius:16px;padding:24px;margin:16px 0}
+input{display:block;width:100%;padding:14px;margin:12px 0;background:#100b17;border:1px solid #59416c;border-radius:8px;color:white}
+button{padding:13px 18px;border:0;border-radius:8px;background:#9252bd;color:white;font-weight:bold;cursor:pointer;margin:5px 0}
+button.secondary{background:#382747}
+button:hover{filter:brightness(1.15)}
+.hidden{display:none}
+li{padding:10px;border-bottom:1px solid #382747}
+h2,h3{color:#d4a9f0}
+#message{color:#e5b7ff;white-space:pre-wrap}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">LA SANGRE MORADA</div>
-    <h1>Centro de Control</h1>
-    <div class="subtitle">Organización · Actividad · Administración</div>
-  </header>
+<main>
+<header>
+<div>✦ LA SANGRE MORADA ✦</div>
+<h1>CENTRO DE CONTROL</h1>
+<p>Organización · Actividad · Administración</p>
+</header>
 
-  <div class="layout">
-    <nav id="menu">
-      <button class="active" data-page="inicio">⌂ Resumen</button>
-      <button data-page="miembros">♟ Miembros</button>
-      <button data-page="asistencias">◷ Asistencias</button>
-      <button data-page="piezas">◆ Control de piezas</button>
-      <button data-page="rankings">♛ Rankings</button>
-      <button data-page="notas">▤ Notas</button>
-      <button data-page="informes">▥ Informes</button>
-      <button data-page="admin">⚙ Administración</button>
-    </nav>
+<section id="login" class="panel">
+<h2>Acceso privado</h2>
+<p class="muted">Solo para Owner y altos rangos autorizados.</p>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Correo electrónico" required>
+<input id="password" type="password" placeholder="Contraseña" required>
+<button type="submit">Iniciar sesión</button>
+</form>
+<p id="message"></p>
+<hr style="border-color:#49305d;margin:24px 0">
+<h3>¿Eres miembro?</h3>
+<p class="muted">Puedes consultar la información pública sin iniciar sesión.</p>
+<button class="secondary" id="guestButton">Entrar como visitante</button>
+</section>
 
-    <main>
-      <section id="inicio" class="page">
-        <div class="welcome">
-          <h2>Bienvenida al Centro de Control</h2>
-          <p>La gestión interna de LA SANGRE MORADA.</p>
-        </div>
-        <div class="cards">
-          <div class="card"><small>Miembros activos</small><div class="number">—</div></div>
-          <div class="card"><small>Asistencias esta semana</small><div class="number">—</div></div>
-          <div class="card"><small>Piezas entregadas</small><div class="number">—</div></div>
-          <div class="card"><small>Pagos pendientes</small><div class="number">—</div></div>
-        </div>
-        <div class="section">
-          <h3 class="purple">Panel de organización</h3>
-          <p>Desde aquí se controlarán los miembros, la actividad semanal, las entregas, los rankings y la administración.</p>
-          <div class="notice">Los datos reales aparecerán cuando conectemos la aplicación con la base de datos.</div>
-        </div>
-      </section>
+<section id="privatePanel" class="panel hidden">
+<h2>Bienvenida</h2>
+<p id="roleText"></p>
+<p class="muted">Sesión iniciada correctamente.</p>
+<button id="logoutButton">Cerrar sesión</button>
+</section>
 
-      <section id="miembros" class="page hidden">
-        <h2>Miembros</h2>
-        <div class="section"><p>Gestión de altas, rangos, fichas individuales, historial, notas privadas y miembros archivados.</p></div>
-      </section>
+<section id="publicPanel" class="panel hidden">
+<h2>Información pública</h2>
+<p class="muted">Miembros activos de LA SANGRE MORADA.</p>
+<ul id="membersList"></ul>
+<button class="secondary" id="backButton">Volver</button>
+</section>
+</main>
 
-      <section id="asistencias" class="page hidden">
-        <h2>Control de asistencias</h2>
-        <div class="section"><p>Registro diario, calendario mensual, actividades y cumplimiento del objetivo semanal.</p></div>
-      </section>
-
-      <section id="piezas" class="page hidden">
-        <h2>Control de piezas</h2>
-        <div class="section">
-          <p>Mínimo semanal inicial: <strong>1.000 piezas</strong>.</p>
-          <p>Precio inicial: <strong>10.000$ por cada 100 piezas</strong>.</p>
-          <p>Las primeras 1.000 piezas no se pagan. El excedente se calcula proporcionalmente.</p>
-          <p class="purple">Ejemplo: 1.150 piezas = 15.000$.</p>
-        </div>
-      </section>
-
-      <section id="rankings" class="page hidden">
-        <h2>Rankings y recompensas</h2>
-        <div class="section"><p>Clasificaciones semanales y mensuales, premios configurables y exclusión de altos rangos.</p></div>
-      </section>
-
-      <section id="notas" class="page hidden">
-        <h2>Notas internas</h2>
-        <div class="section"><p>Notas generales y privadas, categorías, buscador y avisos importantes.</p></div>
-      </section>
-
-      <section id="informes" class="page hidden">
-        <h2>Informes y estadísticas</h2>
-        <div class="section"><p>Comparativas, asistencias, entregas, remuneraciones y exportación de informes.</p></div>
-      </section>
-
-      <section id="admin" class="page hidden">
-        <h2>Administración</h2>
-        <div class="section"><p>Permisos, objetivos, tarifas, categorías, cierres semanales, auditoría y copias de seguridad.</p></div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const buttons = document.querySelectorAll('#menu button');
-    const pages = document.querySelectorAll('.page');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        buttons.forEach(item => item.classList.remove('active'));
-        button.classList.add('active');
-        pages.forEach(page => page.classList.add('hidden'));
-        document.getElementById(button.dataset.page).classList.remove('hidden');
-      });
-    });
-  </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script></body>
+<script src="supabase.js"></script>
+<script>
+const login=document.getElementById('login');
+const privatePanel=document.getElementById('privatePanel');
+const publicPanel=document.getElementById('publicPanel');
+const message=document.getElementById('message');
+
+function show(section){
+login.classList.add('hidden');
+privatePanel.classList.add('hidden');
+publicPanel.classList.add('hidden');
+section.classList.remove('hidden');
+}
+
+async function checkSession(){
+const {data:{session}}=await supabaseClient.auth.getSession();
+if(session) await identifyUser();
+}
+
+async function identifyUser(){
+const {data,error}=await supabaseClient.rpc('get_my_role');
+if(error){
+message.textContent='No se pudo comprobar tu rango: '+error.message;
+await supabaseClient.auth.signOut();
+show(login);
+return;
+}
+const userRole=Array.isArray(data)?data[0]:null;
+if(!userRole || !userRole.active){
+message.textContent='Tu cuenta no tiene un rango activo autorizado.';
+await supabaseClient.auth.signOut();
+show(login);
+return;
+}
+document.getElementById('roleText').textContent=
+'Tu rango: '+userRole.role.replace('_',' ').toUpperCase();
+show(privatePanel);
+}
+
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+e.preventDefault();
+message.textContent='Comprobando acceso...';
+const email=document.getElementById('email').value;
+const password=document.getElementById('password').value;
+const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+if(error){
+message.textContent='No se pudo iniciar sesión. Comprueba tus datos.';
+return;
+}
+await identifyUser();
+});
+
+document.getElementById('guestButton').addEventListener('click',async()=>{
+show(publicPanel);
+const list=document.getElementById('membersList');
+list.innerHTML='<li>Cargando miembros...</li>';
+const {data,error}=await supabaseClient
+.from('public_members')
+.select('display_name,rank,joined_at')
+.order('display_name');
+if(error){
+list.innerHTML='<li>No se pudo cargar la información pública.</li>';
+return;
+}
+list.innerHTML='';
+if(!data || data.length===0){
+list.innerHTML='<li>No hay miembros activos registrados.</li>';
+return;
+}
+data.forEach(member=>{
+const li=document.createElement('li');
+li.textContent=member.display_name+' · '+member.rank;
+list.appendChild(li);
+});
+});
+
+document.getElementById('backButton').addEventListener('click',()=>show(login));
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+await supabaseClient.auth.signOut();
+message.textContent='Sesión cerrada.';
+show(login);
+});
+checkSession();
+</script>
+</body>
 </html>
