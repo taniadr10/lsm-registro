@@ -1,285 +1,113 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LA SANGRE MORADA | Centro de Control</title>
+<title>Centro de Control · LA SANGRE MORADA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#100b17;color:#f5effa;font-family:Arial,sans-serif}
-header{padding:20px 24px;background:#191021;border-bottom:1px solid #49305d}
-.brand{color:#c99af0;letter-spacing:3px;font-weight:bold;font-size:13px}
-header h1{font-size:23px;margin:8px 0}
-.muted{color:#a99bb5;font-size:13px}
-.layout{display:flex;min-height:calc(100vh - 90px)}
-nav{width:220px;background:#191021;padding:15px 10px;border-right:1px solid #49305d;flex-shrink:0}
-nav button{width:100%;text-align:left;background:none;color:#b9a9c5;padding:13px;border:0;border-radius:8px;margin-bottom:5px;cursor:pointer}
-nav button.active,nav button:hover{background:#392449;color:white}
-main{padding:25px;flex:1;min-width:0}
-.panel,.card{background:#1d1527;border:1px solid #49305d;border-radius:13px;padding:18px;margin-bottom:15px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-h2,h3{color:#d5a9f3}
-input,select{background:#100b17;border:1px solid #59416c;border-radius:8px;color:white;padding:12px;width:100%;margin:6px 0}
-button.action{background:#9252bd;color:white;border:0;border-radius:8px;padding:11px 15px;cursor:pointer;margin:4px}
-button.secondary{background:#382747;color:white;border:0;border-radius:8px;padding:10px;cursor:pointer;margin:4px}
-button.danger{background:#71334e;color:white;border:0;border-radius:8px;padding:10px;cursor:pointer;margin:4px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #49305d}
-th{color:#c99af0}
-.tablewrap{overflow-x:auto}
-.hidden{display:none!important}
-.notice{color:#b9a9c5;line-height:1.6}
-#message{color:#d5a9f3;white-space:pre-wrap}
-.actions{white-space:nowrap}
-@media(max-width:700px){
-.layout{display:block}
-nav{width:100%;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #49305d}
-nav button{width:auto;min-width:max-content}
-main{padding:15px}
-}
+:root{--bg:#09070e;--panel:#15101d;--panel2:#1d1528;--line:#382448;--purple:#a855f7;--pink:#d8b4fe;--text:#f7f1fc;--muted:#b7a9c5;--red:#f87171;--green:#86efac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#21102e 0,#09070e 55%);color:var(--text);font:15px system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:22px 18px;border-bottom:1px solid var(--line);background:#0b0810eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:2px;color:#e9d5ff}.sub{color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:4px}
+.wrap{max-width:1180px;margin:auto;padding:20px}.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+nav{padding:12px;height:max-content;position:sticky;top:100px}nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);border:0;padding:12px;border-radius:10px;cursor:pointer;font-size:14px}nav button.active,nav button:hover{background:var(--panel2);color:white}
+main{min-width:0}.panel{padding:20px;margin-bottom:16px}.panel h2{margin:0 0 15px;color:var(--pink)}h1{font-size:25px;margin:0 0 5px}h2{font-size:19px}h3{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{padding:16px}.metric{font-size:27px;font-weight:800;color:#e9d5ff}
+input,select,textarea{width:100%;background:#0d0a12;color:white;border:1px solid var(--line);border-radius:9px;padding:11px;margin:5px 0 12px;font:inherit}textarea{min-height:85px;resize:vertical}label{font-size:13px;color:var(--muted)}
+button.primary,.btn{background:linear-gradient(120deg,#7e22ce,#a855f7);color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700;margin:3px}button.secondary{background:#2b2036;color:#eee;border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;margin:3px}button.danger{background:#581c2b;color:#fecaca;border:1px solid #7f1d35;border-radius:9px;padding:8px 10px;cursor:pointer;margin:3px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--pink);font-weight:700}td button{white-space:nowrap}.tablewrap{overflow-x:auto}
+.pill{display:inline-block;padding:3px 8px;border-radius:30px;background:#342044;color:#e9d5ff;font-size:12px}
+.hidden{display:none!important}.notice{padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);margin:10px 0}.error{color:#fca5a5}.success{color:var(--green)}.actions{white-space:nowrap}
+#login{max-width:430px;margin:9vh auto;padding:24px}.publichead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}nav button{padding:10px;font-size:13px}.wrap{padding:12px}.panel{padding:15px}header{padding:16px}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand">✦ LA SANGRE MORADA ✦</div>
- <h1>Centro de Control</h1>
- <div class="muted">Organización · Actividad · Administración</div>
-</header>
-
-<section id="login" class="panel" style="max-width:430px;margin:35px auto">
- <h2>Acceso privado</h2>
- <form id="loginForm">
-  <input id="email" type="email" placeholder="Correo electrónico" required>
-  <input id="password" type="password" placeholder="Contraseña" required>
-  <button class="action" type="submit">Iniciar sesión</button>
- </form>
- <p id="message"></p>
- <hr style="border-color:#49305d">
- <p class="muted">¿Eres miembro?</p>
- <button class="secondary" id="guestButton">Entrar como visitante</button>
+<header><div class="wrap" style="padding:0 18px"><div class="brand">LA SANGRE MORADA</div><div class="sub">CENTRO DE CONTROL · MERCADO MAFIA</div></div></header>
+<section id="login" class="panel">
+<h1>Acceso privado</h1><p class="muted">Solo Owner y altos rangos.</p>
+<label>Correo electrónico</label><input id="email" type="email" autocomplete="username">
+<label>Contraseña</label><input id="password" type="password" autocomplete="current-password">
+<button class="primary" style="width:100%" onclick="login()">Entrar</button>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="publicMode()">Entrar como visitante</button>
+<div id="loginMsg" class="notice"></div>
 </section>
-
-<div id="app" class="layout hidden">
- <nav id="menu">
-  <button class="active" data-page="inicio">⌂ Resumen</button>
-  <button data-page="miembros">♟ Miembros</button>
-  <button data-page="asistencias">◷ Asistencias</button>
-  <button data-page="piezas">◆ Control de piezas</button>
-  <button data-page="rankings">♛ Rankings</button>
-  <button data-page="notas">▤ Notas</button>
-  <button data-page="informes">▥ Informes</button>
-  <button data-page="admin">⚙ Administración</button>
-  <button id="logoutButton">↪ Cerrar sesión</button>
- </nav>
-
- <main>
-  <section id="inicio" class="page">
-   <h2>Resumen de organización</h2>
-   <p class="muted" id="welcome"></p>
-   <div class="cards">
-    <div class="card"><span class="muted">Miembros activos</span><h2 id="totalMembers">—</h2></div>
-    <div class="card"><span class="muted">Rango de acceso</span><h2 id="currentRole">—</h2></div>
-   </div>
-   <div class="panel">
-    <h3>LA SANGRE MORADA</h3>
-    <p class="notice">Centro de gestión de miembros, actividad, entregas, rankings y administración.</p>
-   </div>
-  </section>
-
-  <section id="miembros" class="page hidden">
-   <h2>Gestión de miembros</h2>
-   <div class="panel">
-    <h3>Añadir miembro</h3>
-    <form id="addMemberForm">
-     <input id="newName" placeholder="Nombre del personaje" required>
-     <select id="newRank">
-      <option value="Miembro">Miembro</option>
-      <option value="Miembro Superior">Miembro Superior</option>
-      <option value="Mano Derecha">Mano Derecha</option>
-      <option value="Subjefe">Subjefe</option>
-      <option value="Jefe">Jefe</option>
-     </select>
-     <label class="muted">Fecha de entrada</label>
-     <input id="newDate" type="date">
-     <button class="action" type="submit">+ Añadir miembro</button>
-    </form>
-    <p id="memberMessage" class="muted"></p>
-   </div>
-   <div class="panel">
-    <h3>Miembros registrados</h3>
-    <input id="memberSearch" placeholder="Buscar por nombre o rango...">
-    <div class="tablewrap">
-     <table>
-      <thead><tr><th>Nombre</th><th>Rango</th><th>Entrada</th><th>Estado</th><th>Acciones</th></tr></thead>
-      <tbody id="membersTable"><tr><td colspan="5">Cargando...</td></tr></tbody>
-     </table>
-    </div>
-   </div>
-  </section>
-
-  <section id="asistencias" class="page hidden">
-   <h2>Asistencias</h2>
-   <div class="panel"><p class="notice">Aquí construiremos el registro diario, calendario, actividades e historial individual.</p></div>
-  </section>
-  <section id="piezas" class="page hidden">
-   <h2>Control de piezas</h2>
-   <div class="panel">
-    <p>Mínimo semanal inicial: <b>1.000 piezas</b>.</p>
-    <p>Precio inicial: <b>10.000$ por cada 100 piezas</b>.</p>
-    <p>Las primeras 1.000 piezas no se pagan. El excedente se calcula proporcionalmente.</p>
-    <p>Ejemplo: 1.150 piezas = 15.000$.</p>
-   </div>
-  </section>
-  <section id="rankings" class="page hidden"><h2>Rankings</h2><div class="panel">Rankings semanales y mensuales, premios y recompensas.</div></section>
-  <section id="notas" class="page hidden"><h2>Notas internas</h2><div class="panel">Notas privadas y generales, categorías y avisos.</div></section>
-  <section id="informes" class="page hidden"><h2>Informes</h2><div class="panel">Estadísticas, comparativas y exportaciones.</div></section>
-  <section id="admin" class="page hidden"><h2>Administración</h2><div class="panel">Permisos, objetivos, tarifas y configuración.</div></section>
- </main>
+<div id="app" class="wrap hidden">
+<div class="toolbar"><div><h1 id="pageTitle">Resumen</h1><div id="welcome" class="muted"></div></div><div><button class="secondary" onclick="publicMode()">Vista pública</button><button class="secondary" onclick="logout()">Cerrar sesión</button></div></div>
+<div class="layout">
+<nav id="menu">
+<button class="active" data-page="home">Resumen</button><button data-page="members">Miembros</button>
+<button data-page="attendance">Asistencias</button><button data-page="pieces">Control de piezas</button>
+<button data-page="ranking">Rankings</button><button data-page="notes">Notas</button>
+<button data-page="reports">Informes</button><button data-page="admin">Administración</button>
+</nav>
+<main id="content"></main>
 </div>
-
-<section id="publicPanel" class="panel hidden" style="max-width:750px;margin:30px auto">
- <h2>Miembros de LA SANGRE MORADA</h2>
- <div id="publicList">Cargando...</div>
- <button class="secondary" id="backButton">Volver</button>
-</section>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+</div>
 <script>
 const $=id=>document.getElementById(id);
-let currentRole='';
-let allMembers=[];
-
-function showLogin(){
-$('login').classList.remove('hidden');
-$('app').classList.add('hidden');
-$('publicPanel').classList.add('hidden');
+let role=null, user=null, isPublic=false, members=[], activities=[], currentPage='home';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const monday=(d=new Date())=>{let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toLocaleDateString('en-CA')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const client=()=>window.supabaseClient;
+function msg(t,err=false){$('loginMsg').textContent=t;$('loginMsg').className='notice '+(err?'error':'success')}
+async function login(){try{const {data,error}=await client().auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)throw error;user=data.user;await identify()}catch(e){msg(e.message,true)}}
+async function identify(){const {data,error}=await client().rpc('get_my_role');if(error)throw error;const r=Array.isArray(data)?data[0]:data;if(!r||!r.active||!['owner','jefe','subjefe','mano_derecha'].includes(r.role)){await client().auth.signOut();throw Error('Tu cuenta no tiene un rango autorizado o está inactiva.')}role=r.role;isPublic=false;showApp();$('welcome').textContent='Sesión: '+role;await loadBase();await render('home')}
+async function logout(){await client().auth.signOut();user=null;role=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')}
+async function publicMode(){isPublic=true;role=null;user=null;$('login').classList.add('hidden');showApp();$('welcome').textContent='Consulta pública · solo lectura';$('menu').classList.add('hidden');$('app').querySelector('.toolbar button').classList.add('hidden');await loadBase();await render('public')}
+function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('menu').classList.toggle('hidden',isPublic);$('app').querySelector('.toolbar button').classList.toggle('hidden',isPublic)}
+function needAdmin(){if(isPublic)throw Error('La vista pública es solo de consulta.')}
+async function loadBase(){let [m,a]=await Promise.all([client().from('members').select('*').order('display_name'),client().from('activities').select('*').order('name')]);if(m.error)throw m.error;if(a.error)throw a.error;members=m.data||[];activities=a.data||[]}
+function setPage(p){currentPage=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render(p)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+async function render(p){currentPage=p;$('pageTitle').textContent=({home:'Resumen',members:'Miembros',attendance:'Asistencias',pieces:'Control de piezas',ranking:'Rankings',notes:'Notas',reports:'Informes',admin:'Administración',public:'LA SANGRE MORADA'})[p]||p;
+const c=$('content');c.innerHTML='<div class="notice">Cargando…</div>';
+try{
+if(p==='public'){await publicPage(c);return}
+if(p==='home'){await homePage(c);return}
+if(p==='members'){membersPage(c);return}
+if(p==='attendance'){await attendancePage(c);return}
+if(p==='pieces'){await piecesPage(c);return}
+if(p==='ranking'){await rankingPage(c);return}
+if(p==='notes'){await notesPage(c);return}
+if(p==='reports'){reportsPage(c);return}
+if(p==='admin'){await adminPage(c);return}
+}catch(e){c.innerHTML='<div class="panel error">'+esc(e.message)+'</div>'}
 }
-function showApp(){
-$('login').classList.add('hidden');
-$('publicPanel').classList.add('hidden');
-$('app').classList.remove('hidden');
-}
-function showPage(name){
-document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
-$(name).classList.remove('hidden');
-document.querySelectorAll('#menu button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
-if(name==='miembros')loadMembers();
-}
-document.querySelectorAll('#menu button[data-page]').forEach(b=>{
-b.addEventListener('click',()=>showPage(b.dataset.page));
-});
-
-async function identifyUser(){
-const {data,error}=await supabaseClient.rpc('get_my_role');
-if(error){$('message').textContent='Error comprobando rango: '+error.message;await supabaseClient.auth.signOut();showLogin();return;}
-const r=Array.isArray(data)?data[0]:null;
-if(!r||!r.active){$('message').textContent='Tu cuenta no tiene un rango activo autorizado.';await supabaseClient.auth.signOut();showLogin();return;}
-currentRole=r.role;
-$('currentRole').textContent=currentRole.replaceAll('_',' ').toUpperCase();
-$('welcome').textContent='Sesión iniciada · '+currentRole.replaceAll('_',' ');
-showApp();
-showPage('inicio');
-loadMembers();
-}
-
-$('loginForm').addEventListener('submit',async e=>{
-e.preventDefault();
-$('message').textContent='Comprobando acceso...';
-const {error}=await supabaseClient.auth.signInWithPassword({email:$('email').value,password:$('password').value});
-if(error){$('message').textContent='No se pudo iniciar sesión. Comprueba los datos.';return;}
-await identifyUser();
-});
-
-async function loadMembers(){
-$('membersTable').innerHTML='<tr><td colspan="5">Cargando...</td></tr>';
-const {data,error}=await supabaseClient.from('members')
-.select('id,display_name,rank,joined_at,active')
-.order('display_name');
-if(error){$('membersTable').innerHTML='<tr><td colspan="5">Error cargando miembros. Comprueba las políticas de acceso.</td></tr>';return;}
-allMembers=data||[];
-$('totalMembers').textContent=allMembers.filter(m=>m.active).length;
-renderMembers();
-}
-function renderMembers(){
-const q=$('memberSearch').value.toLowerCase();
-const rows=allMembers.filter(m=>(m.display_name||'').toLowerCase().includes(q)||(m.rank||'').toLowerCase().includes(q));
-$('membersTable').innerHTML='';
-if(!rows.length){$('membersTable').innerHTML='<tr><td colspan="5">No hay miembros para mostrar.</td></tr>';return;}
-rows.forEach(m=>{
-const tr=document.createElement('tr');
-const name=document.createElement('td');name.textContent=m.display_name||'';
-const rank=document.createElement('td');rank.textContent=m.rank||'';
-const date=document.createElement('td');date.textContent=m.joined_at||'—';
-const status=document.createElement('td');status.textContent=m.active?'Activo':'Archivado';
-const actions=document.createElement('td');actions.className='actions';
-const edit=document.createElement('button');edit.className='secondary';edit.textContent='Editar';edit.onclick=()=>editMember(m);
-const archive=document.createElement('button');archive.className=m.active?'danger':'secondary';archive.textContent=m.active?'Archivar':'Reactivar';archive.onclick=()=>toggleMember(m);
-actions.append(edit,archive);
-tr.append(name,rank,date,status,actions);
-$('membersTable').appendChild(tr);
-});
-}
-$('memberSearch').addEventListener('input',renderMembers);
-
-$('addMemberForm').addEventListener('submit',async e=>{
-e.preventDefault();
-$('memberMessage').textContent='Guardando...';
-const payload={
-display_name:$('newName').value.trim(),
-rank:$('newRank').value,
-joined_at:$('newDate').value||new Date().toISOString().slice(0,10),
-active:true
-};
-const {error}=await supabaseClient.from('members').insert(payload);
-if(error){$('memberMessage').textContent='No se pudo añadir: '+error.message;return;}
-$('addMemberForm').reset();
-$('memberMessage').textContent='Miembro añadido correctamente.';
-await loadMembers();
-});
-
-async function editMember(m){
-const name=prompt('Nombre del personaje:',m.display_name);
-if(name===null)return;
-const rank=prompt('Rango:',m.rank||'Miembro');
-if(rank===null)return;
-const date=prompt('Fecha de entrada (AAAA-MM-DD):',m.joined_at||'');
-if(date===null)return;
-const {error}=await supabaseClient.from('members').update({
-display_name:name.trim(),rank:rank.trim(),joined_at:date||null
-}).eq('id',m.id);
-if(error){alert('No se pudo editar: '+error.message);return;}
-await loadMembers();
-}
-async function toggleMember(m){
-const action=m.active?'archivar':'reactivar';
-if(!confirm('¿Quieres '+action+' a '+m.display_name+'?'))return;
-const {error}=await supabaseClient.from('members').update({active:!m.active}).eq('id',m.id);
-if(error){alert('No se pudo cambiar el estado: '+error.message);return;}
-await loadMembers();
-}
-
-$('guestButton').onclick=async()=>{
-$('login').classList.add('hidden');
-$('publicPanel').classList.remove('hidden');
-$('publicList').textContent='Cargando...';
-const {data,error}=await supabaseClient.from('public_members').select('display_name,rank,joined_at').order('display_name');
-if(error){$('publicList').textContent='No se pudo cargar la información pública.';return;}
-$('publicList').innerHTML='';
-(data||[]).forEach(m=>{
-const p=document.createElement('p');
-p.textContent=m.display_name+' · '+m.rank;
-$('publicList').appendChild(p);
-});
-};
-$('backButton').onclick=showLogin;
-$('logoutButton').onclick=async()=>{await supabaseClient.auth.signOut();currentRole='';showLogin();};
-async function start(){
-const {data:{session}}=await supabaseClient.auth.getSession();
-if(session)await identifyUser();
-}
-start();
-</script>
-</body>
-</html>
+async function publicPage(c){let [m,a,p]=await Promise.all([client().from('public_members').select('*').order('display_name'),client().from('public_attendance_ranking').select('*').order('attendance_days',{ascending:false}),client().from('public_piece_ranking').select('*').order('total_pieces',{ascending:false})]);if(m.error)throw m.error;
+c.innerHTML=`<section class="panel"><div class="publichead"><div><h2>Miembros activos</h2><p class="muted">LA SANGRE MORADA</p></div><span class="pill">${m.data.length} miembros</span></div><div class="tablewrap"><table><tr><th>Nombre</th><th>Rango</th><th>Ingreso</th></tr>${m.data.map(x=>`<tr><td>${esc(x.display_name)}</td><td>${esc(x.rank||'—')}</td><td>${esc(x.joined_at||'—')}</td></tr>`).join('')}</table></div></section>
+<section class="panel"><h2>Asistencia de esta semana</h2>${a.error?'<p class="muted">Clasificación no disponible.</p>':table(a.data,['display_name','attendance_days','week_start'],['Miembro','Días','Semana'])}</section>
+<section class="panel"><h2>Piezas de esta semana</h2>${p.error?'<p class="muted">Clasificación no disponible.</p>':table(p.data,['display_name','total_pieces','week_start'],['Miembro','Piezas','Semana'])}</section>`}
+async function homePage(c){let [at,pi]=await Promise.all([client().from('attendance').select('id',{count:'exact',head:true}).gte('activity_date',monday()),client().from('piece_deliveries').select('quantity').eq('week_start',monday())]);let total=(pi.data||[]).reduce((s,x)=>s+Number(x.quantity),0);
+c.innerHTML=`<div class="grid"><div class="card"><div class="muted">Miembros activos</div><div class="metric">${members.filter(x=>x.active).length}</div></div><div class="card"><div class="muted">Asistencias esta semana</div><div class="metric">${at.count??'—'}</div></div><div class="card"><div class="muted">Piezas registradas</div><div class="metric">${total.toLocaleString('es-ES')}</div></div></div><section class="panel"><h2>Bienvenida al Centro de Control</h2><p class="muted">Gestiona miembros, asistencias, entregas, rankings y comunicaciones desde un solo lugar.</p></section>`}
+function table(rows,keys,heads){return `<div class="tablewrap"><table><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr>${(rows||[]).map(r=>`<tr>${keys.map(k=>`<td>${esc(r[k]??'—')}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function memberOptions(){return members.filter(x=>x.active).map(x=>`<option value="${x.id}">${esc(x.display_name)} · ${esc(x.rank||'')}</option>`).join('')}
+function membersPage(c){c.innerHTML=`<section class="panel"><h2>Añadir miembro</h2><div class="row"><div><label>Nombre</label><input id="newName" placeholder="Nombre del personaje"></div><div><label>Rango</label><input id="newRank" placeholder="Rango"></div><div><label>Fecha de ingreso</label><input id="newJoined" type="date" value="${today()}"></div></div><button class="primary" onclick="addMember()">Añadir miembro</button></section><section class="panel"><div class="toolbar"><h2>Miembros</h2><input id="memberSearch" placeholder="Buscar miembro" oninput="filterMembers()" style="max-width:240px"></div><div id="memberTable">${memberTable()}</div></section>`}
+function memberTable(){return `<div class="tablewrap"><table><tr><th>Nombre</th><th>Rango</th><th>Estado</th><th>Acciones</th></tr>${members.map(x=>`<tr data-name="${esc((x.display_name+' '+x.rank).toLowerCase())}"><td>${esc(x.display_name)}</td><td>${esc(x.rank||'—')}</td><td><span class="pill">${x.active?'Activo':'Archivado'}</span></td><td class="actions"><button class="secondary" onclick="editMember('${x.id}')">Editar</button><button class="secondary" onclick="toggleMember('${x.id}',${!x.active})">${x.active?'Archivar':'Reactivar'}</button></td></tr>`).join('')}</table></div>`}
+function filterMembers(){let q=$('memberSearch').value.toLowerCase();document.querySelectorAll('#memberTable tr[data-name]').forEach(r=>r.classList.toggle('hidden',!r.dataset.name.includes(q)))}
+async function addMember(){try{needAdmin();let name=$('newName').value.trim();if(!name)throw Error('Escribe el nombre.');let {error}=await client().from('members').insert({display_name:name,rank:$('newRank').value.trim(),joined_at:$('newJoined').value||today(),active:true});if(error)throw error;await loadBase();membersPage($('content'))}catch(e){alert(e.message)}}
+async function editMember(id){let x=members.find(m=>m.id===id);let n=prompt('Nombre',x.display_name);if(n===null)return;let r=prompt('Rango',x.rank||'');if(r===null)return;try{let {error}=await client().from('members').update({display_name:n.trim(),rank:r.trim()}).eq('id',id);if(error)throw error;await loadBase();membersPage($('content'))}catch(e){alert(e.message)}}
+async function toggleMember(id,active){try{let {error}=await client().from('members').update({active,archived_at:active?null:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadBase();membersPage($('content'))}catch(e){alert(e.message)}}
+async function attendancePage(c){let [res,acts]=await Promise.all([client().from('attendance').select('*,members(display_name),activities(name)').order('activity_date',{ascending:false}).limit(150),client().from('activities').select('*').order('name')]);if(res.error)throw res.error;activities=acts.data||[];
+c.innerHTML=`<section class="panel"><h2>Registrar asistencia</h2><div class="row"><div><label>Miembro</label><select id="attMember">${memberOptions()}</select></div><div><label>Actividad</label><select id="attActivity">${activities.filter(a=>a.active).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div><div><label>Fecha</label><input id="attDate" type="date" value="${today()}"></div></div><button class="primary" onclick="addAttendance()">Guardar asistencia</button></section>
+<section class="panel"><h2>Actividades</h2><div class="row"><input id="activityName" placeholder="Nueva actividad"><input id="activityCategory" placeholder="Categoría"><button class="primary" onclick="addActivity()">Crear</button></div><p class="small">${activities.map(a=>`${esc(a.name)} (${a.active?'activa':'inactiva'})`).join(' · ')}</p></section>
+<section class="panel"><div class="toolbar"><h2>Historial de asistencias</h2><input id="attFilter" type="month" value="${today().slice(0,7)}" style="max-width:180px" onchange="filterAttendance()"></div><div class="tablewrap"><table id="attTable"><tr><th>Fecha</th><th>Miembro</th><th>Actividad</th><th></th></tr>${res.data.map(x=>`<tr data-date="${x.activity_date}"><td>${x.activity_date}</td><td>${esc(x.members?.display_name||'Miembro')}</td><td>${esc(x.activities?.name||'Actividad')}</td><td><button class="danger" onclick="deleteAttendance('${x.id}')">Eliminar</button></td></tr>`).join('')}</table></div></section>`}
+async function addAttendance(){try{needAdmin();let member_id=$('attMember').value,activity_id=$('attActivity').value,activity_date=$('attDate').value;if(!member_id||!activity_id||!activity_date)throw Error('Completa todos los campos.');let check=await client().from('attendance').select('id').eq('member_id',member_id).eq('activity_date',activity_date).maybeSingle();if(check.error)throw check.error;if(check.data)throw Error('Ese miembro ya tiene asistencia registrada ese día.');let {error}=await client().from('attendance').insert({member_id,activity_id,activity_date,recorded_by:user.id});if(error)throw error;await render('attendance');alert('Asistencia guardada.')}catch(e){alert(e.message)}}
+async function addActivity(){try{needAdmin();let name=$('activityName').value.trim();if(!name)throw Error('Escribe el nombre.');let {error}=await client().from('activities').insert({name,category:$('activityCategory').value.trim(),active:true});if(error)throw error;await loadBase();await render('attendance')}catch(e){alert(e.message)}}
+async function deleteAttendance(id){if(!confirm('¿Eliminar este registro?'))return;let {error}=await client().from('attendance').delete().eq('id',id);if(error)alert(error.message);else render('attendance')}
+function filterAttendance(){let m=$('attFilter').value;document.querySelectorAll('#attTable tr[data-date]').forEach(r=>r.classList.toggle('hidden',!r.dataset.date.startsWith(m)))}
+async function getWeekSettings(){let {data,error}=await client().from('weekly_settings').select('*').eq('week_start',monday()).maybeSingle();if(error)throw error;if(data)return data;return {week_start:monday(),minimum_pieces:1000,price_per_100:10000,attendance_target:4}}
+async function piecesPage(c){let [d,s]=await Promise.all([client().from('piece_deliveries').select('*,members(display_name)').eq('week_start',monday()).order('created_at',{ascending:false}),getWeekSettings()]);if(d.error)throw d.error;
+let totals={};d.data.forEach(x=>totals[x.member_id]=(totals[x.member_id]||0)+Number(x.quantity));
+c.innerHTML=`<section class="panel"><h2>Registrar entrega · Semana ${s.week_start}</h2><div class="row"><div><label>Miembro</label><select id="pieceMember">${memberOptions()}</select></div><div><label>Cantidad de piezas</label><input id="pieceQty" type="number" min="1" step="1"></div></div><label>Observaciones</label><input id="pieceNote" placeholder="Opcional"><button class="primary" onclick="addDelivery()">Guardar entrega</button></section>
+<section class="panel"><h2>Configuración semanal</h2><div class="row"><div><label>Mínimo no remunerado</label><input id="minPieces" type="number" value="${s.minimum_pieces}"></div><div><label>Pago por cada 100 piezas excedentes ($)</label><input id="price100" type="number" value="${s.price_per_100}"></div><div><label>Objetivo de asistencia (días)</label><input id="attTarget" type="number" value="${s.attendance_target}"></div></div><button class="secondary" onclick="saveSettings()">Guardar ajustes de esta semana</button></section>
+<section class="panel"><h2>Totales y pagos de la semana</h2><div class="tablewrap"><table><tr><th>Miembro</th><th>Total piezas</th><th>Piezas pagadas</th><th>Pago</th></tr>${Object.entries(totals).map(([id,q])=>{let m=members.find(x=>x.id===id);let excess=Math.max(0,q-s.minimum_pieces);let pay=Math.floor(excess/100*s.price_per_100);return `<tr><td>${esc(m?.display_name||'Miembro')}</td><td>${q}</td><td>${excess}</td><td>${pay.toLocaleString('es-ES')}$</td></tr>`}).join('')}</table></div><p class="small">El mínimo semanal no se paga. Se calcula proporcionalmente el excedente: 1.150 piezas = 15.000$ con los ajustes actuales.</p></section>
+<section class="panel"><h2>Entregas registradas</h2><div class="tablewrap"><table><tr><th>Miembro</th><th>Cantidad</th><th>Fecha</th><th>Nota</th><th></th></tr>${d.data.map(x=>`<tr><td>${esc(x.members?.display_name||'Miembro')}</td><td>${x.quantity}</td><td>${x.created_at.slice(0,10)}</td><td>${esc(x.notes||'')}</td><td><button class="danger" onclick="deleteDelivery('${x.id}')">Eliminar</button></td></tr>`).join('')}</table></div></section>`}
+async function addDelivery(){try{needAdmin();let quantity=Number($('pieceQty').value);if(!Number.isInteger(quantity)||quantity<1)throw Error('Introduce una cantidad válida.');let {error}=await client().from('piece_deliveries').insert({member_id:$('pieceMember').value,week_start:monday(),quantity,notes:$('pieceNote').value,recorded_by:user.id});if(error)throw error;await render('pieces');alert('Entrega guardada.')}catch(e){alert(e.message)}}
+async function deleteDelivery(id){if(!confirm('¿Eliminar esta entrega?'))return;let {error}=await client().from('piece_deliveries').delete().eq('id',id);if(error)alert(error.message);else render('pieces')}
+async functi
